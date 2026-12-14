@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Manual Background Selector - Dogonline
 // @namespace   https://github.com/BleatBytes/Dogonline-Manual-Background-Selector
-// @version     1.0.1
+// @version     1.0.2
 // @description Lets you choose Dogonline's background manually.
 // @author      Valen
 // @match       *://*.dogonline.net/*
@@ -10,8 +10,8 @@
 // @grant       GM_getValue
 // @grant       GM_setValue
 // @grant       GM_info
-// @updateURL   https://raw.githubusercontent.com/BleatBytes/Dogonline-Manual-Background-Selector/refs/heads/main/Manual%20Background%20Selector%20-%20Dogonline.user.js
-// @downloadURL https://raw.githubusercontent.com/BleatBytes/Dogonline-Manual-Background-Selector/refs/heads/main/Manual%20Background%20Selector%20-%20Dogonline.user.js
+// @downloadURL https://update.greasyfork.org/scripts/610692/Manual%20Background%20Selector%20-%20Dogonline.user.js
+// @updateURL https://update.greasyfork.org/scripts/610692/Manual%20Background%20Selector%20-%20Dogonline.meta.js
 // ==/UserScript==
 
 GM_addStyle(`
@@ -96,9 +96,11 @@ function defaultHandler($sel) {
     const defaultButton = document.querySelector(".SettingsDialog_buttonRow__4iB_C").lastChild;
     const themeDetect = () => {
         if (localStorage.getItem("theme")=="light") {
-            return "/img/ui/nav_day.png"
+            // return "/img/ui/nav_day.png"
+            return "/img/ui/nav_day_winter.png"
         } else {
-            return "/img/ui/nav_dark.png"
+            // return "/img/ui/nav_dark.png"
+            return "/img/ui/nav_dark_winter.png"
         }
     };
     // If the user has already selected a theme, makes the "Default" button clickable when closing and opening the "Settings" popup.
